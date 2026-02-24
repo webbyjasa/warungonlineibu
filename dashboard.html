@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Pesanan</title>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<!-- VUE -->
+<script src="https://unpkg.com/vue@3"></script>
+
+<style>
+body{
+  font-family:Arial;
+  background:#fff7f0;
+  padding:20px
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.05)
+}
+.back-btn{
+  display:inline-block;
+  margin-bottom:20px;
+  background:#ff7a00;
+  color:white;
+  padding:10px 16px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+}
+small{
+  color:#777
+}
+</style>
+</head>
+<body>
+
+<script>
+// proteksi admin
+if(localStorage.getItem("adminLogin") !== "true"){
+  window.location.href = "login.html";
+}
+</script>
+
+<a href="index.html" class="back-btn">⬅ Kembali ke Menu</a>
+
+<div id="app">
+
+<h2>Dashboard Pesanan</h2>
+
+<div v-if="orders.length === 0">
+  Belum ada pesanan masuk...
+</div>
+
+<div class="card" v-for="(o,index) in orders" :key="index">
+  <b>{{ o.nama }}</b><br>
+  📞 {{ o.telepon }}<br>
+  📍 {{ o.alamat }}<br><br>
+
+  <div v-for="(i,idx) in o.pesanan" :key="idx">
+    • {{ i.name }} x{{ i.qty }}
+  </div>
+
+  <br>
+  <b>Total: Rp {{ o.total }}</b><br>
+  <small>{{ formatWaktu(o.waktu) }}</small>
+</div>
+
+</div>
+
+<script>
+const { createApp } = Vue;
+
+// CONFIG FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyDNOfqENFrYnWZ0GO1jou-Y7QuFNzZfz_k",
+  authDomain: "userdb-e2a9a.firebaseapp.com",
+  projectId: "userdb-e2a9a",
+  storageBucket: "userdb-e2a9a.firebasestorage.app",
+  messagingSenderId: "938254183295",
+  appId: "1:938254183295:web:360202e0ce41bd6473484a"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+createApp({
+  data(){
+    return{
+      orders:[]
+    }
+  },
+
+  methods:{
+    formatWaktu(ts){
+      if(!ts) return "";
+
+      const date = ts.seconds
+        ? new Date(ts.seconds * 1000)
+        : ts.toDate();
+
+      return date.toLocaleString("id-ID", {
+        day:"numeric",
+        month:"short",
+        year:"numeric",
+        hour:"2-digit",
+        minute:"2-digit"
+      });
+    }
+  },
+
+  mounted(){
+    // 🔥 ambil semua pesanan realtime
+    db.collection("orders")
+      .orderBy("waktu","desc")
+      .onSnapshot(snapshot=>{
+        this.orders = snapshot.docs.map(doc => doc.data());
+      });
+  }
+
+}).mount("#app");
+</script>
+
+</body>
+</html>

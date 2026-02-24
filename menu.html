@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masakan Ibu</title>
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://unpkg.com/vue@3"></script>
+
+</head>
+<body>
+
+  
+<div class="navbar" id="navbar">
+  <div class="logo">
+    <div class="logo-icon">M</div>
+    <span>Menu Masakan Ibu</span>
+  </div>
+
+<div id="app">
+
+
+
+<div class="top-buttons">
+  <a href="dashboard2.html" class="order-btn">Pesanan Saya</a>
+</div>
+
+<div class="grid">
+  <div class="card" v-for="food in foods">
+     <img :src="food.img">
+    <h4>{{ food.name }}</h4>
+    <p>Rp {{ food.price }}</p>
+    <button @click="addToCart(food)">Tambah</button>
+  </div>
+</div>
+
+<!-- FLOAT BUTTON -->
+<div class="overlay" v-if="showCart" @click="showCart=false">
+🛒 {{ totalQty }}
+</div>
+
+<!-- CART PANEL -->
+<div class="panel" v-if="showCart">
+  <h3>Keranjang</h3>
+
+  <div v-if="cart.length===0" class="empty">
+    Keranjang kosong
+  </div>
+
+  <div v-for="item in cart" class="cart-item">
+    <div>
+      <strong>{{ item.name }}</strong><br>
+      Rp {{ item.price }}
+    </div>
+
+    <div>
+      <button class="qty-btn" @click="decrease(item)">−</button>
+      {{ item.qty }}
+      <button class="qty-btn" @click="increase(item)">+</button>
+    </div>
+  </div>
+
+  <div class="footer" v-if="cart.length">
+    <div class="total">Total: Rp {{ totalPrice }}</div>
+
+    <a href="checkout.html" class="checkout-btn">
+      Checkout Sekarang
+    </a>
+
+    <br>
+    <button @click="showCart=false">Tutup</button>
+  </div>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+body{
+  font-family:Arial;
+  background:#fff7f0;
+  padding:20px
+}
+
+.box{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+button{
+  background:#ff7a00;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:8px;
+  cursor:pointer;
+  width:100%;
+  font-size:16px;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* CARD */
+.card{
+  background:white;
+  padding:30px;
+  border-radius:16px;
+  text-align:center;
+  min-width:230px;
+  animation:fadeIn .3s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(.9)}
+  to{opacity:1; transform:scale(1)}
+}
+
+/* LOGO */
+.logo{
+  font-size:28px;
+  color:#000;
+  font-weight:bold;
+}
+
+/* LOADER */
+.loader{
+  width:60px;
+  height:60px;
+  border:6px solid #ffe0c2;
+  border-top:6px solid #ff7a00;
+  border-radius:50%;
+  margin:auto;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}

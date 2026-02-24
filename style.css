@@ -1,0 +1,276 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#fff7f0;
+  color:#333;
+  padding-top:70px;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 24px;
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  transition:0.3s ease;
+}
+
+.navbar.scrolled{
+  background:white;
+  box-shadow:0 4px 20px rgba(0,0,0,0.08);
+}
+
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:bold;
+  font-size:20px;
+}
+
+.logo-icon{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ff0000,#ff4c4);
+  color:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#333;
+  font-weight:600;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  background:url("https://images.unsplash.com/photo-1498654896293-37aacf113fd9") center/cover no-repeat;
+}
+
+/* overlay biar teks kebaca */
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+}
+
+.hero-content{
+  position:relative;
+  max-width:700px;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.hero p{
+  font-size:18px;
+  margin-bottom:35px;
+}
+
+/* tombol diturunin */
+.hero-btn{
+  margin-top:10px;
+}
+.btn{
+  background:white;
+  color:#ff7a00;
+  padding:12px 28px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 6px 18px rgba(0,0,0,0.15);
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+/* WELCOME */
+.welcome{
+  display:flex;
+  gap:40px;
+  padding:70px 20px;
+  max-width:1100px;
+  margin:auto;
+  align-items:center;
+}
+
+.welcome-img img{
+  width:100%;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* MENU */
+.menu-preview{
+  text-align:center;
+  padding:50px 20px;
+}
+
+.card-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  max-width:1100px;
+  margin:30px auto;
+}
+
+.card{
+  background:white;
+  padding:18px;
+  border-radius:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+}
+
+.card img{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+
+/* CTA */
+.cta{
+  text-align:center;
+  padding:70px 20px;
+  background:#ffe0c2;
+}
+
+/* FOOTER */
+.footer{
+  background:#ff7a00;
+  color:white;
+  text-align:center;
+  padding:40px 20px;
+  margin-top:50px;
+}
+
+.footer h3{
+  margin-bottom:5px;
+}
+
+.footer p{
+  opacity:0.9;
+}
+
+/* ICONS */
+.footer-icons{
+  margin:20px 0;
+}
+
+.footer-icons a{
+  color:white;
+  font-size:26px;
+  margin:0 15px;
+  transition:0.3s;
+}
+
+.footer-icons a:hover{
+  transform:translateY(-4px);
+  opacity:0.8;
+}
+
+/* copyright */
+.copyright{
+  font-size:14px;
+  opacity:0.8;
+}
+
+.socials{
+  margin:15px 0;
+}
+
+.socials a{
+  font-size:22px;
+  margin:0 10px;
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+.socials a:hover{
+  opacity:0.7;
+}
+
+.copy{
+  margin-top:10px;
+  font-size:14px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+.menu-toggle{
+  display:block;
+}
+
+.nav-links{
+  position:absolute;
+  right:15px;
+  top:65px;
+  background:white;
+  flex-direction:column;
+  width:200px;
+  padding:15px;
+  border-radius:12px;
+  gap:15px;
+  display:none;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.nav-links.active{
+  display:flex;
+}
+
+.welcome{
+  flex-direction:column;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:28px;
+}
+
+}

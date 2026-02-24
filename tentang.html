@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang Kami - Masakan Ibu</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#fff7f0;
+  line-height:1.7;
+}
+
+/* BANNER */
+.banner{
+  background:url('ibu.jpg') center/cover;
+  height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:28px;
+  font-weight:bold;
+  text-shadow:0 3px 10px rgba(0,0,0,0.4);
+  cursor:pointer;
+}
+
+/* CONTENT */
+.section{
+  background:white;
+  padding:40px 20px;
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:25px;
+  color:#333;
+}
+
+p{
+  margin-bottom:20px;
+  color:#444;
+  text-align:justify;
+}
+</style>
+</head>
+<body>
+
+<!-- 🔥 BANNER (TAP 5x = ADMIN) -->
+<div class="banner" onclick="secretTap()">
+  Tentang Masakan Ibu
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <h2>Cerita Kami</h2>
+
+    <p>
+      Masakan Ibu lahir dari kerinduan akan cita rasa rumahan yang hangat dan penuh kenangan. Kami percaya bahwa makanan bukan sekadar pengisi perut, tetapi juga penghubung emosi, keluarga, dan cerita masa kecil yang tak tergantikan.
+    </p>
+
+    <p>
+      Setiap menu yang kami sajikan dibuat dengan resep tradisional yang diwariskan turun-temurun. Kami menjaga keaslian rasa dengan menggunakan bahan segar pilihan serta teknik memasak rumahan agar setiap hidangan terasa autentik.
+    </p>
+
+    <p>
+      Kami memahami bahwa di tengah kesibukan modern, tidak semua orang memiliki waktu untuk memasak makanan rumahan. Oleh karena itu, Masakan Ibu hadir sebagai solusi praktis tanpa mengorbankan rasa dan kualitas.
+    </p>
+
+    <p>
+      Kepuasan pelanggan adalah prioritas utama kami. Kami selalu berusaha memberikan pelayanan terbaik, pengemasan yang higienis, serta pengiriman yang cepat agar makanan sampai dalam kondisi hangat dan siap dinikmati.
+    </p>
+
+    <p>
+      Harapan kami sederhana: menghadirkan kehangatan rumah melalui setiap suapan. Dengan Masakan Ibu, kami ingin menghadirkan rasa nyaman, nostalgia, dan kebahagiaan di setiap meja makan Anda.
+    </p>
+
+  </div>
+</section>
+
+<script>
+// 🔐 MODE RAHASIA ADMIN
+let tapCount = 0;
+
+function secretTap(){
+  tapCount++;
+
+  if(tapCount === 5){
+    localStorage.setItem("adminLogin","true");
+    window.location.href = "login.html";
+  }
+
+  // reset jika tidak cepat
+  setTimeout(()=> tapCount = 0, 2000);
+}
+</script>
+
+</body>
+</html>

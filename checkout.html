@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+
+<script src="https://unpkg.com/vue@3"></script>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<style>
+body{
+  font-family:Arial;
+  background:#fff7f0;
+  padding:20px;
+}
+
+.box{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button{
+  background:#ff7a00;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:8px;
+  width:100%;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:16px;
+  text-align:center;
+  width:260px;
+}
+
+.loader{
+  width:60px;
+  height:60px;
+  border:6px solid #eee;
+  border-top:6px solid #ff7a00;
+  border-radius:50%;
+  margin:10px auto;
+  animation:spin 5s linear infinite;
+}
+
+@keyframes spin{
+  to{ transform:rotate(360deg);}
+}
+
+.logo{
+  font-size:50px;
+  font-weight:bold;
+  color:#ff7a00;
+  margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+
+<div id="app">
+
+<h2>Checkout</h2>
+
+<div class="box">
+  <div v-for="item in cart">
+    {{ item.name }} x{{ item.qty }}
+  </div>
+  <h3>Total: Rp {{ total }}</h3>
+</div>
+
+<input v-model="nama" placeholder="Nama">
+<textarea v-model="alamat" placeholder="Alamat"></textarea>
+<input v-model="telepon" placeholder="Nomor Telepon">
+
+<br><br>
+<button @click="submitOrder">Pesan Sekarang</button>
+
+<div v-if="success" class="popup">
+  <div class="card">
+
+    <div v-if="loading">
+      <div class="loader"></div>
+      <p>Memproses pesanan...</p>
+    </div>
+
+    <div v-else>
+      <div class="logo">✔</div>
+      <h3>Pesanan Terkirim</h3>
+      <p>Mohon ditunggu ya 🙏</p>
+      <button @click="goDashboard">OK</button>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDNOfqENFrYnWZ0GO1jou-Y7QuFNzZfz_k",
+  authDomain: "userdb-e2a9a.firebaseapp.com",
+  projectId: "userdb-e2a9a",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+const { createApp } = Vue;
+
+createApp({
+  data(){
+    return{
+      cart: JSON.parse(localStorage.getItem("cart")) || [],
+      nama:"",
+      alamat:"",
+      telepon:"",
+      success:false,
+      loading:false
+    }
+  },
+
+  computed:{
+    total(){
+      return this.cart.reduce((t,i)=>t+i.qty*i.price,0);
+    }
+  },
+
+  methods:{
+    async submitOrder(){
+
+      if(!this.nama || !this.alamat || !this.telepon){
+        alert("Lengkapi data dulu");
+        return;
+      }
+
+      if(this.cart.length === 0){
+        alert("Keranjang kosong");
+        return;
+      }
+
+      this.success = true;
+      this.loading = true;
+
+      // 🔥 ambil / buat userId permanen
+      let userId = localStorage.getItem("userId");
+
+      if(!userId){
+        userId = "USER_" + Date.now(); // unik & permanen
+        localStorage.setItem("userId", userId);
+      }
+
+      const orderData = {
+        userId,
+        nama:this.nama,
+        telepon:this.telepon,
+        alamat:this.alamat,
+        pesanan:this.cart,
+        total:this.total,
+        waktu: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      try{
+
+        await db.collection("orders").add(orderData);
+
+        // backup lokal
+        const orders = JSON.parse(localStorage.getItem("orders")) || [];
+        orders.push(orderData);
+        localStorage.setItem("orders", JSON.stringify(orders));
+
+        localStorage.removeItem("cart");
+
+        this.loading = false;
+
+      }catch(err){
+        console.error(err);
+        alert("Gagal kirim pesanan ⚠️");
+        this.success=false;
+        this.loading=false;
+      }
+    },
+
+    goDashboard(){
+  setTimeout(()=>{
+    window.location.href="dashboard2.html";
+  },500);
+}
+  }
+}).mount("#app");
+</script>
+
+</body>
+</html>

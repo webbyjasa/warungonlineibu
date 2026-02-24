@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesanan Saya</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+<style>
+body{font-family:Arial;background:#fff7f0;padding:20px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:15px}
+</style>
+</head>
+<body>
+  
+
+<div id="app">
+
+<h2>Pesanan Saya</h2>
+
+<div v-if="orders.length === 0">
+Belum ada pesanan
+</div>
+
+<div class="card" v-for="(o,index) in orders" :key="index">
+  <b>{{ o.nama }}</b><br><br>
+  <b>{{ o.alamat }}</b><br><br>
+  <b>{{ o.telepon }}</b><br><br>
+  
+
+  <div v-for="(i,idx) in o.pesanan" :key="idx">
+    • {{ i.name }} x{{ i.qty }}
+  </div>
+
+  <b>Total: Rp {{ o.total }}</b><br>
+
+  <small v-if="o.waktu">
+    {{ formatWaktu(o.waktu) }}
+  </small>
+
+</div>
+
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDNOfqENFrYnWZ0GO1jou-Y7QuFNzZfz_k",
+  authDomain: "userdb-e2a9a.firebaseapp.com",
+  projectId: "userdb-e2a9a",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+const { createApp } = Vue;
+
+createApp({
+
+  data(){
+    return {
+      orders: [],
+      userId: localStorage.getItem("userId")
+    }
+  },
+
+  methods:{
+    formatWaktu(ts){
+      if(!ts) return "";
+
+      const date = ts.seconds
+        ? new Date(ts.seconds * 1000)
+        : ts.toDate();
+
+      return date.toLocaleString("id-ID");
+    }
+  },
+
+  mounted(){
+
+  if(!this.userId){
+    alert("User tidak dikenali");
+    return;
+  }
+
+  db.collection("orders")
+    .where("userId","==", this.userId)
+    .onSnapshot(snapshot=>{
+      this.orders = snapshot.docs.map(doc => doc.data());
+    });
+
+}
+
+}).mount("#app");
+</script>
+
+</body>
+</html>

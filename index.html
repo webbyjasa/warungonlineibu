@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masakan Ibu</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="logo">
+    <div class="logo-icon">M</div>
+    <span>Masakan Ibu</span>
+  </div>
+
+  <div class="menu-toggle" id="menu-toggle">☰</div>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="tentang.html">Tentang Kami</a></li>
+    <li><a href="kontak.html">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Masakan Rumahan Penuh Cinta</h1>
+    <p>Rasa autentik seperti masakan ibu di rumah</p>
+    <a href="menu.html" class="btn hero-btn">Lihat Menu</a>
+  </div>
+</header>
+
+<!-- WELCOME -->
+<section class="welcome">
+  <div class="welcome-text">
+    <h2>Welcome to Masakan Ibu</h2>
+    <p>
+      Kami menghadirkan masakan rumahan dengan cita rasa tradisional Indonesia.
+      Dibuat dari bahan segar dan resep turun-temurun agar menghadirkan rasa hangat
+      seperti masakan ibu sendiri.
+    </p>
+  </div>
+
+  <div class="welcome-img">
+    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d">
+  </div>
+</section>
+
+<!-- MENU PREVIEW -->
+<section class="menu-preview">
+  <h2>Menu Favorit</h2>
+
+  <div class="card-container">
+    <div class="card">
+      <img src="nasgor.jpg">
+      <h3>Nasi Goreng</h3>
+      <p>Favorit semua orang</p>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNT3pOJ10PmklkLxPFV8AlScmOKQ4JgRwO-XSK7rqJ_buRebTEnIlB5FqlOYW4hmOQcoPYW0MojNw87ELhdtKBQmEYswpq0VNJtSJaD1o&s=10">
+      <h3>Rendang</h3>
+      <p>Kaya rempah dan lezat</p>
+    </div>
+
+    <div class="card">
+      <img src="ayam.webp">
+      <h3>Ayam Geprek</h3>
+      <p>Pedas nikmat</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Lapar? Pesan Sekarang!</h2>
+  <p>Nikmati masakan hangat dengan rasa rumahan.</p>
+  <a href="menu.html" class="btn">Pesan Sekarang</a>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <h3>Masakan Ibu</h3>
+  <p>Masakan rumahan penuh cinta untuk keluarga</p>
+
+  <div class="footer-icons">
+    <a href="https://wa.me/628895204312" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="https://instagram.com/joelvadt" target="_blank">
+      <i class="fab fa-instagram"></i>
+    </a>
+
+    <a href="mailto:julvyaditya.com">
+      <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+
+  <p class="copyright">© 2026 Masakan Ibu</p>
+</footer>
+<script>
+// hamburger toggle
+const toggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+toggle.onclick = () => {
+  navLinks.classList.toggle("active");
+};
+
+// navbar scroll effect
+window.addEventListener("scroll", () => {
+  const nav = document.getElementById("navbar");
+  nav.classList.toggle("scrolled", window.scrollY > 40);
+});
+</script>
+
+</body>
+</html>
